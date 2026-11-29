@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MobaXterm 许可证生成器</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#222;line-height:1.6}
+h1{font-size:24px;border-bottom:2px solid #2b6cb0;padding-bottom:8px}
+h2{font-size:18px;margin-top:0}
+.card{background:#f7fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 20px;margin:18px 0}
+label{display:block;font-weight:600;margin-top:12px}
+.hint{font-size:13px;color:#555;margin:4px 0}
+input[type=text]{width:100%;max-width:420px;padding:8px 10px;border:1px solid #cbd5e0;border-radius:4px;font-size:15px;box-sizing:border-box}
+button{margin-top:18px;padding:10px 22px;background:#2b6cb0;color:#fff;border:0;border-radius:4px;font-size:15px;cursor:pointer}
+button:hover{background:#2c5282}
+.err{background:#fff5f5;border:1px solid #fc8181;color:#c53030;padding:10px 14px;border-radius:4px}
+code{background:#edf2f7;padding:1px 5px;border-radius:3px}
+ol{padding-left:22px}
+footer{margin-top:30px;font-size:12px;color:#888}
+</style>
+</head>
+<body>
+<h1>MobaXterm 许可证生成器</h1>
+<p>输入用户名和版本号，生成 <code>Custom.mxtpro</code> 许可证文件并下载。</p>
+
+<div class="card">
+<form method="post" action="/generate">
+<label for="username">用户名（UserName）</label>
+<div class="hint">许可证所属名称，1–64 个字符，不能包含 <code>#</code> 或 <code>|</code>。示例：<code>YG</code>、<code>Admin</code>、<code>Liu</code></div>
+<input id="username" name="username" type="text" value="{{.Username}}" placeholder="例如：YG" required>
+
+<label for="version">版本号（Version）</label>
+<div class="hint">格式为 <code>主版本.次版本</code>，例如 <code>10.9</code>、<code>22.1</code>、<code>24.0</code>。请填写你实际使用的 MobaXterm 版本。</div>
+<input id="version" name="version" type="text" value="{{.Version}}" placeholder="例如：10.9" required>
+
+<button type="submit">生成并下载许可证</button>
+</form>
+{{if .Error}}<p class="err">{{.Error}}</p>{{end}}
+</div>
+
+<div class="card">
+<h2>许可证文件使用说明</h2>
+<ol>
+<li>点击上方按钮下载 <code>Custom.mxtpro</code>（这是一个 zip 包，内含 <code>Pro.key</code>）。</li>
+<li>完全退出 MobaXterm（包括右下角托盘图标）。</li>
+<li>把 <code>Custom.mxtpro</code> 复制到 MobaXterm 安装目录，与 <code>MobaXterm.exe</code> 同级。常见路径：<code>C:Program Files (x86)MobaXterm</code>，便携版则为软件所在目录。</li>
+<li>重新启动 MobaXterm，在 <code>Help / About</code> 中查看注册状态是否变为 Professional。</li>
+<li>若未生效，请确认填写的版本号与软件版本一致、用户名无误，然后重新生成再试。</li>
+</ol>
+</div>
+
+<footer>本地生成，不上传任何数据。</footer>
+</body>
+</html>

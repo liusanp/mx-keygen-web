@@ -1,0 +1,12 @@
+# 版本控制与备份的旧 Python 代码不进入构建上下文
+.git
+.gitignore
+bak
+README.md
+Dockerfile
+.dockerignore
+
+# 本地编译产物与缓存
+mx-keygen-web
+__pycache__
+*.pyc
